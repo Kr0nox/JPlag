@@ -16,7 +16,7 @@ jobs:
   get-info:
     name: "Get information about the source run"
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.actor.login != 'dependabot[bot]' && github.event.workflow_run.conclusion == 'success' }}
     outputs:
       sourceHeadRepo: ${{ steps.source-run-info.outputs.sourceHeadRepo }}
       sourceHeadBranch: ${{ steps.source-run-info.outputs.sourceHeadBranch }}
@@ -51,13 +51,12 @@ jobs:
           echo "pullRequestLabels: ${{ needs.get-info.outputs.pullRequestLabels }}"
           echo "targetBranch: ${{ needs.get-info.outputs.targetBranch }}"
           echo "sourceEvent: ${{ needs.get-info.outputs.sourceEvent }}"
-          echo "actor: ${{ github.event.pull_request.user.login}}"
 
   sonar:
     name: SonarCloud Scan
     runs-on: ubuntu-latest
-    if: ${{ needs.get-info.outputs.sourceEvent == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]' && github.event.workflow_run.conclusion == 'success' }}
-    needs: test
+    if: ${{ needs.get-info.outputs.sourceEvent == 'pull_request' }}
+    needs: get-info
 
     steps:
       - uses: actions/checkout@v7
@@ -93,5 +92,5 @@ jobs:
           -Dsonar.scm.revision=${{ github.event.workflow_run.head_sha }} 
           -Dsonar.pullrequest.key=${{ needs.get-info.outputs.pullRequestNumber }} 
           -Dsonar.pullrequest.branch=${{ needs.get-info.outputs.sourceHeadBranch }} 
-          -Dsonar.pullrequest.base=${{ needs.get-info.outputs.targetBranch }} 
+          -Dsonar.pullrequest.base=${{ needs.get-info.outputs.pullRequestNumber }} 
           -U -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
