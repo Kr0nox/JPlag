@@ -42,6 +42,7 @@ jobs:
     steps:
       - name: "Print info"
         run: |
+          echo "main"
           echo "sourceHeadRepo: ${{ needs.get-info.outputs.sourceHeadRepo }}"
           echo "sourceHeadBranch: ${{ needs.get-info.outputs.sourceHeadBranch }}"
           echo "sourceHeadSha: ${{ needs.get-info.outputs.sourceHeadSha }}"
