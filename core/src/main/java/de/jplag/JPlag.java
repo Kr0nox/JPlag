@@ -19,7 +19,7 @@ import de.jplag.highlightextraction.MatchWeighting;
 import de.jplag.merging.MatchMerging;
 import de.jplag.options.JPlagOptions;
 import de.jplag.reporting.reportobject.model.Version;
-
+// test
 /**
  * Main class for JPlag. Manages the whole source code plagiarism detection pipeline. Provides methods to run
  * comparisons on source code submissions, manage options, and log results. *
